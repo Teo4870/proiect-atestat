@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FlipTheDisc</title>
+
+  <link rel="icon" href="assets/images/favicon.jpeg" type="image/jpeg">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<div class="mini-player">
+  <img src="assets/images/cd.jpeg" class="mini-cd" id="miniCd">
+
+  <button id="prev">⏮</button>
+  <button id="play">▶</button>
+  <button id="next">⏭</button>
+</div>
+
+<body>
+  <header>
+    <h1 class="title">FlipTheDisc</h1>
+    <p class="subtitle">
+      Streaming vs Analog music: era mai bine când muzica era alături de noi sau acum, la un click distanță?
+    </p>
+  </header>
+
+  <main>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+
+      <!-- CD -->
+      <div class="cd-container">
+        <img src="assets/images/cd.jpeg" id="cd" class="cd">
+      </div>
+
+      <!-- controls -->
+      <div class="controls">
+
+        <button onclick="prevTrack()">⏮</button>
+        <button onclick="toggleMusic()" id="playBtn">▶</button>
+        <button onclick="nextTrack()">⏭</button>
+
+      </div>
+
+      <!-- audio -->
+      <audio id="music"></audio>
+
+      <!-- cards navigation -->
+      <div class="cards">
+
+        <div class="card streaming" onclick="showSection('streaming')">
+          <h2>streaming era</h2>
+          <p>acces instant la o selecție infinită</p>
+        </div>
+
+        <div class="card analog" onclick="showSection('analog')">
+          <h2>analog era</h2>
+          <p>colecție personalizată; atașament emoțional</p>
+        </div>
+
+        <div class="card pros" onclick="showSection('proscons')">
+          <h2>diferențe</h2>
+          <p>pros & cons</p>
+        </div>
+
+      </div>
+
+      <!-- despre-->
+      <section class="about">
+
+        <h2>Welcome to FlipTheDisc</h2>
+
+        <p>
+          FlipTheDisc este un eseu vizual care explorează diferențele dintre streaming
+          și muzica în format fizic (CD, vinyl, casete). Scopul meu este să prezint informații într-un mod interactiv și captivant, 
+          mai mult decât un simplu text. Proiectul este inspirat de iubirea mea pentru muzică, aspect prezent în fiecare oră a vieții mele.
+          Sunt foarte atentă la detalii atunci când creez un playlist, încerc să evidențiez o anumită stare, dar în același timp colecția 
+          mea de albume este una dintre cele mai valoroase lucruri pe care le am.
+        </p>
+
+        <p>
+          Acest proiect se concentrează pe modul în care consumul de muzică modelează amintirile,
+          identitatea și modul în care interacționăm cu sunetul.
+        </p>
+
+        <p class="signature">
+          — Teodora; între nostalgie și comoditate digitală
+        </p>
+
+      </section>
+
+    </div>
+
+    <!-- STREAMING -->
+    <div id="streaming" class="page">
+
+  <div class="essay-header">
+    <h2>Streaming Era</h2>
+    <p>acces instant• posibilități infinite • algoritmul alege pentru tine</p>
+  </div>
+
+  <div class="text-block">
+    <h3>1. Ce este streaming-ul?</h3>
+    <p>
+      Streaming-ul reprezintă tehnologia de transmitere a conținutului audio sau video pe internet în timp real, sub forma unui flux continuu,
+      fără a fi nevoie să descărcați fișierele complet înainte de a le reda. Aceasta permite accesul instantaneu la filme, muzică sau transmisiuni
+      live, stocând temporar datele în buffer, nu permanent pe dispozitiv.
+      Exemple: Spotify, Netflix, YouTube, Twitch.
+    </p>
+  </div>
+
+  <div class="text-block">
+    <h3>2. Posibilități infinite</h3>
+    <p>
+      O platformă de streaming oferă acces la milioane de melodii, albume și artiști din întreaga lume, fără a fi nevoie să le deții fizic. 
+      Pentru un iubitor de muzică, aceasta înseamnă o libertate imensă de a explora și descoperi noi genuri, artiști și piese, fără limitări de spațiu 
+      sau costuri suplimentare. Este mult mai ușor să îți diversifici gusturile muzicale azi, prin modul în care algoritmii funcționează, oferindu-ți recomandări personalizate bazate pe preferințele tale și pe ceea ce ascultă alți utilizatori cu gusturi similare.
+    </p>
+  </div>
+
+  <div class="text-block">
+    <h3>3. Cost</h3>
+    <p>
+      Streaming-ul este cea mai comodă variantă de a asculta muzică, dar și cea mai ieftină. De cele mai multe ori, platformele oferă experiența în mod 
+      gratuit, cu reclame, sau contra cost, pentru a elimina reclamele și oferă beneficii suplimentare. Prețul unui abonament lunar nu este unul exagerat,
+      ținând cont de cantitatea de muzică disponibilă și de comoditatea oferită. 
+  </div>
+
+  <div class="text-block">
+    <h3>4. Playlists</h3>
+    <p>
+      Activitatea mea preferată este să creez playlisturi. Îmi place să am o mini colecție de piese, gata de ascultat oricând, indiferent de stare,
+      știind ca nu prea am în zi momente în care să nu ascult muzică. Indiferent că sunt acasă și gătesc sau când învăț, la duș sau când mă culc, chiar 
+      și când sunt cu prietenii afară, trebuie să fie muzică pe fundal. Playlisturile pot reprezenta și un mod de a îți încapsula personalitatea, de a-ți păstra
+      amintiri, chiar și o modalitate fun de a împărtăși muzica preferată cu prietenii.
+    </p>
+  </div>
+
+<!-- galeria de albume -->
+  <div class="album-grid">
+
+    <div class="album-card">
+      <div class="album-inner">
+
+        <div class="album-front">
+          <img src="assets/images/album1.jpeg" alt="album">
+        </div>
+
+        <div class="album-back">
+          <a href="https://youtube.com/playlist?list=PLo6kEfI_QDXzgXIWs_vOW5_6QB6eh6SVS&si=PonSIWlHHRrz_8-B" target="_blank">Listen</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="album-card">
+      <div class="album-inner">
+
+        <div class="album-front">
+          <img src="assets/images/album2.jpg" alt="album">
+        </div>
+
+        <div class="album-back">
+          <a href="https://youtube.com/playlist?list=PLRzMh7ssK5-cujdgYwJf-nNduWL81P1LO&si=wMQ4X8ZSIB3yk8Ff" target="_blank">Listen</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="album-card">
+      <div class="album-inner">
+
+        <div class="album-front">
+          <img src="assets/images/album3.jpeg" alt="album">
+        </div>
+
+        <div class="album-back">
+          <a href="https://youtube.com/playlist?list=PLxzSZG7g8c8xSdLdrwSQAdxGeA9WZQ6EW&si=-A4OIK_2FBnntM_j" target="_blank">Listen</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="album-card">
+      <div class="album-inner">
+
+        <div class="album-front">
+          <img src="assets/images/album4.jpeg" alt="album">
+        </div>
+
+        <div class="album-back">
+          <a href="https://youtube.com/playlist?list=PLW7MYRm8xM-VSZ4dznBbfSp7F8Q56jWQK&si=v8tLXZ1gFPzhm-tr" target="_blank">Listen</a>
+        </div>
+
+      </div>
+    </div>
+
+<div class="album-card">
+      <div class="album-inner">
+
+        <div class="album-front">
+          <img src="assets/images/album5.jpeg" alt="album">
+        </div>
+
+        <div class="album-back">
+          <a href="https://youtube.com/playlist?list=PLE5fC5WPVNILu_kmB0wTvjzcLSy_36UxB&si=NCnC3aq-OmZnZUjU" target="_blank">Listen</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quote-block">
+    <p>
+      “Muzica devine un flux la care ai acces sau te poți abona, desprinzându-se de ideea de achiziție.”
+    </p>
+  </div>
+
+  <!-- navigare intre pagini -->
+  <div class="nav">
+    <button onclick="showSection('home')">← Home</button>
+    <button onclick="showSection('analog')">Next →</button>
+  </div>
+
+</div>
+
+<!-- ANALOG -->
+<div id="analog" class="page">
+
+  <div class="essay-header">
+    <h2>Analog Era</h2>
+    <p>muzică aleasă cu un motiv, cu intenție</p>
+  </div>
+
+  <div class="text-block">
+    <p>
+      Personal, colecția mea de albume este cel mai frumos lucru pe care îl am. Fiecare album îmi este la suflet, unele sunt cumpărate pentru a îmi
+      aminti de copilărie, altele pentru că mă reprezintă. Acest mini muzeu, camera mea, este spațiul în care mă simt cel mai ”eu”. 
+      Pe cât de mult îmi place să creez playlisturi, pe atât de bine îmi beau cafeaua în timp ce ascult un album întreg, în ordinea în care a fost
+      gândit să fie ascultat. Fiecare piesă are un rol, iar când sunt puse împreună, creează o experiență unică.
+      Chiar dacă este mai scump să cumperi un album, exact această lipsă de comoditate oferă atașamentul emoțional pe care îl am față de colecția mea.
+      Fiecare album este o decizie conștientă, reprezentând în momentul achiziției o prioritate. Iubesc să îmi folosesc albumele ca decor în cameră,
+      indiferent că sunt așezate pe raft sau le folosesc posterele pentru a îmi umple pereții. În acest mod, camera mea devine o oglindă a personalității
+      mele, muzica fiind un mod de a mă exprima.
+    </p>
+  </div>
+
+  <!-- MOODBOARD -->
+  <div class="analog-container">
+
+    <div class="moodboard-wrapper">
+      <img src="assets/images/moodboard.jpeg" class="moodboard">
+
+      <div class="overlay">
+        <p>Welcome to the Analog Era</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <button onclick="showSection('streaming')">← Back</button>
+    <button onclick="showSection('proscons')">Next →</button>
+  </div>
+
+</div>
+
+
+<!-- DIFERENȚE -->
+<div id="proscons" class="page">
+
+  <div class="essay-header">
+    <h2>Diferențe</h2>
+    <p>streaming = instant / analog = emotional</p>
+  </div>
+
+  <!-- CARDS -->
+  <div class="cards-container">
+
+    <!-- DIGITAL CARD -->
+    <div class="card">
+      <div class="card-inner">
+
+   <div class="card-front digital">
+  <div class="card-symbol">
+    <svg viewBox="0 0 100 100" class="icon">
+      <path d="M20 55 a30 30 0 0 1 60 0" fill="none" stroke="currentColor" stroke-width="6"/>
+      <rect x="15" y="55" width="10" height="20" rx="4" fill="currentColor"/>
+      <rect x="75" y="55" width="10" height="20" rx="4" fill="currentColor"/>
+    </svg>
+  </div>
+</div>
+
+        <div class="card-back">
+
+  <h3>Digital era</h3>
+  <p class="subtitle">avantaje și dezavantaje</p>
+
+  <div class="card-scroll">
+
+    <p>Avantaje:</p>
+    <ul>
+      <li>acces instant</li>
+      <li>posibilități infinite</li>
+      <li>comoditate</li>
+      <li>cost redus</li>
+      <li>modalitate ușoară de a îți exprima personalitatea prin playlisturi</li>
+      <li>este mult mai ușor să îți diversifici gusturile muzicale</li>
+    </ul>
+
+    <p>Dezavantaje:</p>
+    <ul>
+      <li>lipsa conexiunii emoționale</li>
+      <li>dependența de algoritmi</li>
+      <li>este mult mai ușor să pierzi mesajul pe care artistul vrea să îl transmită prin albumul său</li>
+      <li>muzica devine un produs superficial, creat pentru a se consuma rapid</li>
+      <li>calitatea sunetului are de suferit</li>
+      <li>calitatea piesei în sine se înrăutățește, scopul fiind de a ajunge cât mai virală</li>
+      <li>platformele de streaming, în ultima vreme, stârnesc controverse privind modul în care își tratează și plătesc artiștii</li>
+    </ul>
+
+  </div>
+
+</div>
+
+      </div>
+    </div>
+
+    <!-- ANALOG CARD -->
+<div class="card">
+
+  <div class="card-inner">
+
+    <!-- FRONT -->
+    <div class="card-front analog">
+      <div class="corner-letter">A</div>
+
+      <div class="card-symbol">
+        <svg viewBox="0 0 100 100" class="icon">
+          <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="6"/>
+          <circle cx="50" cy="50" r="10" fill="currentColor"/>
+          <circle cx="50" cy="50" r="3" fill="currentColor"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- BACK (IMPORTANT: în interiorul card-inner!) -->
+    <div class="card-back analog">
+
+      <div class="card-scroll">
+
+        <h3>Analog era</h3>
+        <p class="subtitle">avantaje și dezavantaje</p>
+
+        <p>Avantaje:</p>
+        <ul>
+          <li>albumele ca experiențe complete</li>
+          <li>ascultare intenționată, mai rar dai skip</li>
+          <li>atașament emoțional față de muzică</li>
+          <li>sunet mai cald și organic</li>
+          <li>colecție personală cu valoare emoțională</li>
+          <li>variantă mai sigură de a-ți susține artiștii preferați</li>
+        </ul>
+
+        <p>Dezavantaje:</p>
+        <ul>
+          <li>necesită un dispozitiv de redare</li>
+          <li>costuri mai ridicate</li>
+          <li>spațiu necesar pentru colecție</li>
+          <li>nu ai aceeași libertate creativă ca atunci când creezi playlisturi</li>
+          <li>dificultate în descoperirea rapidă de muzică nouă</li>
+          <li>uzura suporturilor (CD, vinil, casete)</li>
+          <li>muzica nu trece prin zi alături de tine, nu este la fel de accesibilă</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+  <div class="nav">
+    <button onclick="showSection('analog')">← Back</button>
+    <button onclick="showSection('home')">Home →</button>
+  </div>
+
+</div>   
+
+  </main>
+
+  <!-- script universal -->
+  <script src="script.js"></script>
+
+</body>
+</html>
